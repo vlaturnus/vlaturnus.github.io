@@ -77,14 +77,12 @@ author:
   youtube          : # Username
   zhihu            : # Username
 
-# Publication Category - The following the list of publication categories and their headings
+# Only published work appears on the Publications page.
 publication_category:
-  books:
-    title: 'Books'
   manuscripts:
-    title: 'Journal Articles'    
-  conferences:
-    title: 'Conference Papers'
+    title: 'Journal Articles'
+  chapters:
+    title: 'Book Chapters'
 
 # Site Settings
 teaser                   :  # filename of teaser fallback teaser image placed in /images/, .e.g. "500x300.png"
@@ -161,6 +159,9 @@ include:
   - _pages
   - files
 exclude:
+  # Keep the template courses out of archives and search results.
+  - _teaching/2014-spring-teaching-1.md
+  - _teaching/2015-spring-teaching-2.md
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
@@ -264,10 +265,8 @@ defaults:
       path: ""
       type: publications
     values:
-      layout: single
-      author_profile: true
-      share: true
-      comments: true
+      layout: paper
+      author_profile: false
   # _portfolio
   - scope:
       path: ""

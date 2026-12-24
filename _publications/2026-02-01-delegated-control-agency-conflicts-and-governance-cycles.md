@@ -1,14 +1,18 @@
 ---
-title: "Delegated Control, Agency Conflicts and Governance Cycles in Token-Based Platforms"
-coauthors: "Michele Fabi and Romain Rossello"
-collection: publications
-category: conferences
-permalink: /publication/2026-02-01-delegated-control-agency-conflicts-and-governance-cycles
-# excerpt: ''
-# date: 2026-02-01
-# venue: 'GitHub Journal of Bugs'
-# paperurl: 'http://academicpages.github.io/files/paper3.pdf'
-# citation: 'Your Name, You. (2024). &quot;Paper Title Number 3.&quot; <i>GitHub Journal of Bugs</i>. 1(3).'
+title: "Platform Tokenization and Agency Conflicts"
+byline: "Michele Fabi, Valerie Laturnus and Romain Rossello"
+category: working
+permalink: /publication/platform-tokenization-and-agency-conflicts/
+redirect_from:
+  - /publication/2026-02-01-delegated-control-agency-conflicts-and-governance-cycles
+date: 2026-11-14
+paperurl: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7704238"
+image: on-chain-policy-decisions.png
+image_width: 1249
+image_height: 651
+caption: "Figure A.1. On-chain policy decisions over time"
+alt: "Monthly platform decisions from 2021 to 2026, grouped by outcome. Most proposals that reached an on-chain vote passed."
+media_url: "https://www.youtube.com/watch?v=JA8CaTJzEp4"
+media_label: "Watch Romain Rossello present an earlier version"
 ---
-
-Token-based platform governance has evolved into a mediated voting system, in which users outsource voting to specialized agents. While this vote delegation can improve governance efficiency, it also reintroduces agency conflicts. We develop a dynamic principal-agent model in which agents are initially unknown and exert effort to build reputation. However, as perceived quality (reputation) rises, users rationally reduce active oversight. This decline in monitoring increases agents’ returns to opportunism and misconduct, eventually leading to governance failures and agent turnover. To mitigate these governance cycles, we show that designs that slow reputation accumulation and use token-based compensation improve the platform's stability.
+Token holders often delegate voting rights to representatives whose motives and abilities they cannot observe. We model how a delegate can build trust by improving a platform, then use that trust for personal gain. If delegates can return under a new identity, the cycle can repeat. Our simulations show how strong platform performance can coexist with losses for token holders.

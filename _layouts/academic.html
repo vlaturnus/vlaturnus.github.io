@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<main class="academic">
+  {% unless page.url == '/' or page.collection == 'publications' %}
+    <h1>{{ page.title | escape }}</h1>
+  {% endunless %}
+  {{ content }}
+</main>
+{% if page.collection == 'publications' or page.url == '/publications/' or page.url == '/working-papers/' %}
+  {% include figure-viewer.html %}
+{% endif %}

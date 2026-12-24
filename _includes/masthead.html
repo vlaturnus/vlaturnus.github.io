@@ -1,23 +1,40 @@
-{% include base_path %}
-
-<div class="masthead">
-  <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
-        <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg persist"><a href="{{ base_path }}/">{{ site.title }}</a></li>
-          {% for link in site.data.navigation.main %}
-            {% if link.url contains 'http' %}
-              {% assign domain = '' %}
-            {% else %}
-              {% assign domain = base_path %}
-            {% endif %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
-          {% endfor %}
-        </ul>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
-    </div>
-  </div>
-</div>
+{% assign current_section = page.url %}
+{% if page.collection == 'publications' %}
+  {% if page.category == 'working' %}
+    {% assign current_section = '/working-papers/' %}
+  {% else %}
+    {% assign current_section = '/publications/' %}
+  {% endif %}
+{% endif %}
+<header class="masthead">
+  <nav class="academic-nav" aria-label="Main">
+    <a class="academic-nav__name" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{{ site.title }}</a>
+    <button type="button" aria-expanded="false" aria-controls="primary-links">
+      <span>Menu</span><i class="fas fa-bars" aria-hidden="true"></i>
+    </button>
+    <ul id="primary-links">
+      {% for link in site.data.navigation.main %}
+        <li><a href="{{ link.url | relative_url }}"{% if current_section == link.url %} aria-current="{% if current_section == page.url %}page{% else %}true{% endif %}"{% endif %}>{{ link.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+</header>
+<script>
+  (function () {
+    var nav = document.querySelector('.academic-nav');
+    var menu = nav.querySelector('button');
+    function close() { menu.setAttribute('aria-expanded', 'false'); }
+    menu.addEventListener('click', function () {
+      menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');
+    });
+    nav.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+        close();
+        menu.focus();
+      }
+    });
+    function closeOutside(event) { if (!nav.contains(event.target)) close(); }
+    document.addEventListener('click', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+  }());
+</script>

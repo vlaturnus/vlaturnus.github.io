@@ -11,13 +11,17 @@ layout: compress
     {% include head/custom.html %}
   </head>
 
-  <body>
+  {% if page.layout == 'academic' or page.layout == 'paper' %}
+    {% assign academic = true %}
+  {% endif %}
+  <body{% if academic %} class="academic-site"{% endif %}>
 
     {% include browser-upgrade.html %}
     {% include masthead.html %}
 
     {{ content }}
 
+    {% unless academic %}
     <div class="page__footer">
       <footer>
         {% include footer/custom.html %}
@@ -26,6 +30,7 @@ layout: compress
     </div>
 
     {% include scripts.html %}
+    {% endunless %}
 
   </body>
 </html>

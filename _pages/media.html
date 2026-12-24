@@ -1,0 +1,35 @@
+---
+layout: academic
+title: Media
+permalink: /media/
+excerpt: "Conference talks, a podcast and news coverage of Valerie Laturnus’s research on digital finance, governance and tax trading."
+---
+<section>
+  <h2 class="section-title">Talks and Interviews</h2>
+  {% for video in site.data.recordings %}
+    <article class="media-item">
+      <div>
+        <p class="meta">{{ video.date }}</p>
+        <p>{{ video.event }}</p>
+      </div>
+      <div>
+        <h3><a href="https://www.youtube.com/watch?v={{ video.id }}"><i class="fab fa-youtube" aria-hidden="true"></i>{{ video.title | escape }}<span class="visually-hidden"> on YouTube</span></a></h3>
+        <p>{{ video.note | escape }}</p>
+      </div>
+    </article>
+  {% endfor %}
+</section>
+<section>
+  <h2 class="section-title">In the Press</h2>
+  <article class="media-item">
+    <div>
+      <p class="meta">5 May 2023</p>
+      <p>Bloomberg</p>
+    </div>
+    <div>
+      <h3><a href="https://www.bloomberg.com/news/articles/2023-05-05/finland-s-missing-millions-show-traders-are-still-exploiting-tax">Finland’s Missing Millions Show Traders Are Still Exploiting Tax</a></h3>
+      <p>I spoke with Bloomberg’s Donal Griffin about how traders use single-stock futures in Cum-Ex and Cum-Cum transactions.</p>
+      <p class="meta">Full article available to subscribers</p>
+    </div>
+  </article>
+</section>

@@ -1,0 +1,9 @@
+---
+layout: academic
+---
+{% if page.category == 'working' %}
+  <a class="back-link" href="{{ '/working-papers/' | relative_url }}">← Working Papers</a>
+{% else %}
+  <a class="back-link" href="{{ '/publications/' | relative_url }}">← Publications</a>
+{% endif %}
+{% include paper.html paper=page heading="h1" abstract=content %}
