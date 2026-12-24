@@ -5,7 +5,7 @@ permalink: /publications/
 excerpt: "Journal articles and book chapters by Valerie Laturnus on financial technology, digital payments and capital markets."
 ---
 {% for category in site.publication_category %}
-  {% assign papers = site.publications | where: 'category', category[0] | sort: 'date' | reverse %}
+  {% assign papers = site.publications | where: 'category', category[0] | sort: 'display_order' %}
   {% if papers.size > 0 %}
     <section>
       <h2 class="section-title">{{ category[1].title }}</h2>

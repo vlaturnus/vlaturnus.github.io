@@ -1,23 +1,30 @@
 <dialog id="figure-viewer" aria-label="Enlarged figure">
   <form method="dialog"><a>Full-size image</a><button type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form>
-  <p class="pan-hint">Scroll sideways to view the full figure</p>
+  <p class="pan-hint">Scroll to view the full figure</p>
   <figure tabindex="0" aria-label="Figure and caption"></figure>
 </dialog>
 <script>
   (function () {
     var viewer = document.getElementById('figure-viewer');
     if (!viewer.showModal) return;
+    var figure = viewer.querySelector('figure');
     document.querySelectorAll('.figure-link').forEach(function (link) {
       link.setAttribute('aria-haspopup', 'dialog');
       link.addEventListener('click', function (event) {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        var figure = viewer.querySelector('figure');
-        figure.replaceChildren(link.querySelector('img').cloneNode(), link.nextElementSibling.cloneNode(true));
-        viewer.classList.toggle('book-view', link.parentElement.classList.contains('paper__figure--book'));
+        var original = link.closest('figure');
+        var art = original.querySelector('.paper__art').cloneNode(true);
+        var image = art.querySelector('img');
+        image.loading = 'eager';
+        art.querySelector('.figure-link').replaceWith(image);
+        figure.replaceChildren(art, original.querySelector('figcaption').cloneNode(true));
+        viewer.classList.toggle('book-view', original.classList.contains('paper__figure--book'));
+        viewer.classList.toggle('tall-view', original.classList.contains('paper__figure--tall'));
         viewer.querySelector('form a').href = link.href;
         viewer.showModal();
-        figure.scrollLeft = 0;
+        viewer.classList.toggle('scrollable', figure.scrollWidth > figure.clientWidth || figure.scrollHeight > figure.clientHeight);
+        figure.scrollTo(0, 0);
       });
     });
     viewer.addEventListener('click', function (event) {

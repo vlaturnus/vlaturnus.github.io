@@ -12,5 +12,6 @@ image_width: 476
 image_height: 671
 caption: "The Blockchain Scholars Book · Chapter 9"
 alt: "Cover of The Blockchain Scholars Book"
+display_order: 1
 ---
 Why did so many highly rated initial coin offerings fail to attract investors? This chapter explains how analysts who also advise start-ups can trade favourable reviews. We discuss how investors can use analysts’ track records to assess a recommendation and how rating platforms can make conflicts of interest visible.

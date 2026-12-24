@@ -7,7 +7,7 @@
   <div>
     <{{ include.heading }} class="paper__title">
       {% if destination %}
-        <a href="{{ destination | escape }}"{% if paper.paperurl contains 'ssrn.com' %} title="Read on SSRN"{% endif %}>{{ paper.title | escape }}{% if paper.paperurl contains 'ssrn.com' %}<span class="visually-hidden"> on SSRN</span>{% endif %}</a>
+        <a href="{{ destination | escape }}"{% if paper.paperurl contains 'ssrn.com' %} title="Read on SSRN"{% endif %}>{{ paper.title | escape }}</a>
       {% else %}
         {{ paper.title | escape }}
       {% endif %}
@@ -16,27 +16,43 @@
     {% if paper.venue %}
       <p class="paper__venue"><em>{{ paper.venue | escape }}</em>{{ paper.details | escape }}</p>
     {% endif %}
-    <div class="paper__abstract">
-      <strong>Abstract</strong>
-      {% if include.abstract %}{{ include.abstract }}{% else %}{{ paper.content | markdownify }}{% endif %}
+    {% if paper.supplement %}
+      <a class="paper__supplement" href="{{ paper.supplement | relative_url }}"><i class="fas fa-file-pdf" aria-hidden="true"></i>{{ paper.supplement_label | escape }}</a>
+    {% endif %}
+    {% if paper.abstract %}
+      <div class="paper__abstract">
+        <strong>Abstract</strong>
+        <p>{{ paper.abstract | escape }}</p>
+      </div>
+    {% endif %}
+    <div class="paper__summary">
+      <strong>Summary</strong>
+      {% if include.summary %}{{ include.summary }}{% else %}{{ paper.content | markdownify }}{% endif %}
     </div>
     {% if paper.media_url %}
       <a class="paper__video" href="{{ paper.media_url | escape }}"><i class="fab fa-youtube" aria-hidden="true"></i>{{ paper.media_label }}</a>
     {% endif %}
+    {% if paper.presentations %}
+      <details class="paper__presentations"{% if include.heading == 'h1' %} open{% endif %}>
+        <summary>Presentations ({{ paper.presentations | size }})</summary>
+        <ul>
+          {% for venue in paper.presentations %}<li>{{ venue | escape }}</li>{% endfor %}
+        </ul>
+      </details>
+    {% endif %}
   </div>
-  <figure class="paper__figure{% if paper.category == 'chapters' %} paper__figure--book{% endif %}">
+  {% assign image_ratio = paper.image_height | times: 1.0 | divided_by: paper.image_width %}
+  <figure class="paper__figure{% if paper.category == 'chapters' %} paper__figure--book{% elsif image_ratio > 1.8 %} paper__figure--tall{% endif %}">
     {% assign source = '/images/research/' | append: paper.image | relative_url %}
-    <a class="figure-link" href="{{ source }}" aria-label="Enlarge {{ paper.caption | escape }}">
-      <img width="{{ paper.image_width }}" height="{{ paper.image_height }}" src="{{ source }}" alt="{{ paper.alt | escape }}" loading="lazy">
-      <i class="fas fa-search-plus" aria-hidden="true"></i>
-    </a>
-    <figcaption>
-      <span>{{ paper.caption | escape }}</span>
+    <div class="paper__art">
+      <a class="figure-link" href="{{ source }}" aria-label="Enlarge {{ paper.caption | escape }}">
+        <img width="{{ paper.image_width }}" height="{{ paper.image_height }}" src="{{ source }}" alt="{{ paper.alt | escape }}" loading="lazy">
+        <i class="fas fa-search-plus" aria-hidden="true"></i>
+      </a>
       {% if paper.map_credit %}
-        <small>Red dots show properties tokenized through 2025. Blue shows the density of flood reports to the <a href="https://www.arcgis.com/home/item.html?id=ba1984f5284f4eadbab87b179c1da48b">Detroit Water and Sewerage Department</a>, 25–26 June 2021.<br>
-          <a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
-        </small>
+        <small class="map-credit"><a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://www.arcgis.com/home/item.html?id=ba1984f5284f4eadbab87b179c1da48b" title="Detroit Water and Sewerage Department">DWSD</a></small>
       {% endif %}
-    </figcaption>
+    </div>
+    <figcaption>{{ paper.caption | escape }}</figcaption>
   </figure>
 </article>
