@@ -14,6 +14,7 @@ alt: "Two binned scatterplots show that adjusted voting participation rises with
 media_url: "https://www.youtube.com/watch?v=k87G8p8YV8E"
 media_label: "Watch the 2025 presentation of an earlier version"
 presentations:
+  - "AFA’s Junior Faculty Mentoring Program 2027"
   - "the 2026 FMA Annual Meeting"
   - "Research Seminars at Fudan University, Renmin University, Zhejiang University, and the Shanghai University of Finance and Economics"
   - "the 2025 Frontiers in DeFi Workshop"
