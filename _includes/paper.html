@@ -14,31 +14,20 @@
     </{{ include.heading }}>
     <p class="paper__authors">{{ paper.byline | escape }}</p>
     {% if paper.venue %}
-      <p class="paper__venue"><em>{{ paper.venue | escape }}</em>{{ paper.details | escape }}</p>
+      <p class="paper__venue"><em>{% if paper.venue_url %}<a href="{{ paper.venue_url | escape }}">{{ paper.venue | escape }}</a>{% else %}{{ paper.venue | escape }}{% endif %}</em>{{ paper.details | escape }}</p>
     {% endif %}
     {% if paper.supplement %}
       <a class="paper__supplement" href="{{ paper.supplement | relative_url }}"><i class="fas fa-file-pdf" aria-hidden="true"></i>{{ paper.supplement_label | escape }}</a>
-    {% endif %}
-    {% if paper.abstract %}
-      <div class="paper__abstract">
-        <strong>Abstract</strong>
-        <p>{{ paper.abstract | escape }}</p>
-      </div>
     {% endif %}
     <div class="paper__summary">
       <strong>Summary</strong>
       {% if include.summary %}{{ include.summary }}{% else %}{{ paper.content | markdownify }}{% endif %}
     </div>
+    {% if paper.presentations %}
+      <p class="paper__presentations"><strong>Presented at</strong> {{ paper.presentations | array_to_sentence_string | escape }}.</p>
+    {% endif %}
     {% if paper.media_url %}
       <a class="paper__video" href="{{ paper.media_url | escape }}"><i class="fab fa-youtube" aria-hidden="true"></i>{{ paper.media_label }}</a>
-    {% endif %}
-    {% if paper.presentations %}
-      <details class="paper__presentations"{% if include.heading == 'h1' %} open{% endif %}>
-        <summary>Presentations ({{ paper.presentations | size }})</summary>
-        <ul>
-          {% for venue in paper.presentations %}<li>{{ venue | escape }}</li>{% endfor %}
-        </ul>
-      </details>
     {% endif %}
   </div>
   {% assign image_ratio = paper.image_height | times: 1.0 | divided_by: paper.image_width %}

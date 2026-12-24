@@ -2,7 +2,7 @@
 layout: academic
 permalink: /
 title: "Assistant Professor of Finance"
-excerpt: "Valerie Laturnus studies financial innovation and its economic effects at Durham University Business School, where she teaches Financial Technology and Derivative Markets."
+excerpt: "Valerie Laturnus studies financial innovation and its economic effects and teaches Financial Technology at Durham University."
 header:
   image: DSC_profile.jpg
 redirect_from:
@@ -13,10 +13,10 @@ redirect_from:
 <div class="profile">
   <img class="profile__portrait" src="{{ '/images/' | append: site.author.avatar | relative_url }}" alt="Valerie Laturnus" width="722" height="722" fetchpriority="high">
   <div class="profile__bio">
-    <h1>{{ site.name }}</h1>
-    <p class="profile__role">Assistant Professor of Finance<br>Durham University Business School</p>
+    <h1>{{ page.title }}</h1>
+    <p class="profile__role">Durham University Business School</p>
     <p>I study the drivers of financial innovation and its economic effects on firms, financial intermediaries, and the broader economy. Using detailed microdata from financial markets that settle transactions on blockchains, I examine participants’ decisions and interactions that are difficult to observe in traditional financial markets.</p>
-    <p>I teach Financial Technology and Derivative Markets at Durham. I earned my PhD in Financial Economics at Goethe University Frankfurt in 2023.</p>
+    <p>I teach Financial Technology at Durham University. I earned my PhD in Financial Economics at Goethe University Frankfurt in 2023.</p>
     <h2>Research Interests</h2>
     <ul class="profile__interests">
       <li>Financial technology</li>
