@@ -66,9 +66,14 @@ $reading-width: 1140px;
     padding: 6px;
     border: 1px solid var(--global-border-color);
   }
-  h1 { font-size: clamp(1.7rem, 3.15vw, 2.05rem); line-height: 1.2; margin: 0 0 .4rem; text-wrap: balance; }
+  h1, .profile__role {
+    font: inherit;
+    font-size: 1.15rem;
+    line-height: 1.45;
+    letter-spacing: normal;
+  }
+  h1 { margin: 0; }
   p { margin: 0 0 1rem; }
-  &__role { font-size: 1.15rem; line-height: 1.45; }
   p.profile__role { margin-bottom: 1.35rem; }
   h2 { font-size: 1.32rem; margin: 1.65rem 0 .55rem; }
   &__interests {
@@ -263,9 +268,8 @@ html:has(#figure-viewer[open]) { overflow: hidden; }
   .profile {
     padding-top: 0;
     &__portrait { display: block; max-width: 190px; margin: 0 auto 1.1rem; padding: 4px; }
-    h1 { font-size: 1.65rem; margin-bottom: .32rem; }
-    h1, .profile__role { text-align: center; }
-    &__role { font-size: 1.06rem; }
+    h1, .profile__role { text-align: center; font-size: 1.06rem; }
+    h1 { margin: 0; }
     &__links { gap: .6rem 1.25rem; font-size: .95rem; }
   }
   .paper {

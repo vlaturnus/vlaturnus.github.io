@@ -17,8 +17,8 @@ alt: "Platform quality follows different paths as attacks become more severe. Re
 presentations:
   - "the Fintech and Digital Currencies RPN Annual Meeting 2026"
   - "the 6th CBER Conference"
+  - "the 2026 Frontiers in DeFi Workshop"
   - "the Tech 4 Finance event on AI and Blockchain at Université Paris-Dauphine-PSL"
-  - "the 2026 Frontiers of DeFi Workshop"
 supplement: /files/platform-tokenization-appendix-c.pdf
 supplement_label: "Appendix C · Data, figures and tables (PDF)"
 ---
