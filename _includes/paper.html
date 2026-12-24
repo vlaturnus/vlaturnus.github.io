@@ -24,7 +24,13 @@
       {% if include.summary %}{{ include.summary }}{% else %}{{ paper.content | markdownify }}{% endif %}
     </div>
     {% if paper.presentations %}
-      <p class="paper__presentations"><strong>Presented at</strong> {{ paper.presentations | array_to_sentence_string | escape }}.</p>
+      <p class="paper__presentations">
+        <span role="list" aria-label="Presentations">
+          {% for venue in paper.presentations %}
+            {% unless forloop.first %}<span aria-hidden="true">•</span>&nbsp;{% endunless %}<span role="listitem">{{ venue | escape }}</span>
+          {% endfor %}
+        </span>
+      </p>
     {% endif %}
     {% if paper.media_url %}
       <a class="paper__video" href="{{ paper.media_url | escape }}"><i class="fab fa-youtube" aria-hidden="true"></i>{{ paper.media_label }}</a>

@@ -15,10 +15,13 @@ media_url: "https://www.youtube.com/watch?v=k87G8p8YV8E"
 media_label: "Watch the 2025 presentation of an earlier version"
 presentations:
   - "AFA’s Junior Faculty Mentoring Program 2027"
-  - "the 2026 FMA Annual Meeting"
-  - "Research Seminars at Fudan University, Renmin University, Zhejiang University, and the Shanghai University of Finance and Economics"
-  - "the 2025 Frontiers in DeFi Workshop"
-  - "the Torino Decentralized Finance Conference 2025"
-  - "the 5th Annual CBER Conference"
+  - "2026 FMA Annual Meeting"
+  - "Fudan University"
+  - "Renmin University"
+  - "Zhejiang University"
+  - "Shanghai University of Finance and Economics"
+  - "2025 Frontiers in DeFi Workshop"
+  - "Torino Decentralized Finance Conference 2025"
+  - "5th Annual CBER Conference"
 ---
 Do borrowers have more say in the rules of a lending platform when their loans are at risk? We find that borrowers vote more often as they approach default. They are especially likely to vote on changes to the lending rules that affect their own positions.

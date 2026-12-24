@@ -12,12 +12,12 @@ caption: "Tokenized properties in Detroit (red dots) and local flood reports"
 alt: "Red dots mark tokenized homes in Detroit. Blue shading shows the local density of basement flooding reports."
 presentations:
   - "CBER Tokenomics 2026"
-  - "the 3rd SAFE-CEPR Frankfurt Hub Conference"
-  - "the Torino Decentralized Finance Conference 2026"
-  - "the Complexity Science Hub"
-  - "the 2025 QRFE Workshop on Blockchain-based Markets and FinTech at Durham University"
-  - "the Future of Payments: CBDC, Digital Assets and Digital Capital Markets conference at Bocconi University"
-  - "the Annual WBS Gillmore Centre Conference 2025"
+  - "3rd SAFE-CEPR Frankfurt Hub Conference"
+  - "Torino Decentralized Finance Conference 2026"
+  - "Complexity Science Hub"
+  - "2025 QRFE Workshop on Blockchain-based Markets and FinTech at Durham University"
+  - "Future of Payments: CBDC, Digital Assets and Digital Capital Markets conference at Bocconi University"
+  - "Annual WBS Gillmore Centre Conference 2025"
 map_credit: true
 ---
 What happens when investors can trade shares in a house and use those same shares as collateral? We study more than 700 tokenized properties. Secondary market prices convey information that shapes borrowing decisions, but we find little evidence that lenders respond. Although some investors buy more tokens with borrowed funds, we find no market-wide cycle of rising prices and credit.

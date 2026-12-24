@@ -2,6 +2,14 @@
 $academic-blue: #007acc;
 $reading-width: 1140px;
 
+@font-face {
+  font-family: "Assistant";
+  src: url("../fonts/assistant/assistant-light.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
 .academic-site { padding-bottom: 4rem; }
 
 .academic-nav, .academic {
@@ -120,7 +128,9 @@ $reading-width: 1140px;
   .paper__presentations {
     margin-top: 1rem;
     color: #000;
-    font-size: .94rem;
+    font: 300 14px/normal "Assistant", sans-serif;
+    letter-spacing: normal;
+    text-wrap: pretty;
   }
   &__supplement i { margin-right: .45em; }
   &__supplement, &__video { display: inline-block; margin-top: .8rem; font-size: .94rem; }
