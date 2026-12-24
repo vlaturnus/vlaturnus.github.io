@@ -4,9 +4,9 @@ byline: "Valerie Laturnus"
 category: manuscripts
 date: 2026-11-06
 permalink: /publication/agentic-commerce
-venue: "The Journal of FinTech"
+venue: "Journal of FinTech"
 venue_url: "https://www.worldscientific.com/page/jft/editorial-board?srsltid=AY6E961nQcaTXIeUU4wkYxRCvbaUi9f9-sxzCS2M6Ngp70MpwADkHWBv"
-details: ", advance online publication, 2026"
+details: ", 2026"
 paperurl: "https://doi.org/10.1142/S2705109926300053"
 image: agentic-commerce-table-2.png
 image_width: 1800
